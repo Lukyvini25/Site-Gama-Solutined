@@ -1,0 +1,2614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gama Solutioned — Pizzaria Gourmet · Gama, DF</title>
+<meta name="description" content="A pizza, reinventada. Ingredientes frescos, entrega rápida, sabor que dura." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,700;1,9..144,900&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+/* ──────────────────────────────────────────────
+   GAMA SOLUTIONED — Editorial Pizzaria
+   Design system: Ink + Gold + Cream
+   ────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Core palette */
+  --ink:         #0A1422;
+  --ink-soft:    #111E30;
+  --ink-card:    #16243A;
+  --ink-line:    #1F3149;
+  --gold:        #D1A654;
+  --gold-light:  #E5C281;
+  --gold-deep:   #9B7C36;
+  --cream:       #F3EDDF;
+  --cream-dim:   #C8C0AD;
+  --cream-mute:  #8B8472;
+  --paper:       #FAF6EB;
+  --rust:        #B8492A;
+
+  /* Type */
+  --serif:  'Fraunces', Georgia, serif;
+  --sans:   'Manrope', system-ui, sans-serif;
+
+  /* Spacing */
+  --pad-page: clamp(20px, 4vw, 64px);
+  --pad-section: clamp(64px, 9vw, 140px);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  font-feature-settings: 'ss01', 'ss02';
+  overflow-x: hidden;
+}
+
+/* Film grain overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .04; mix-blend-mode: overlay;
+}
+
+/* Selection */
+::selection { background: var(--gold); color: var(--ink); }
+
+/* Reset img */
+img { max-width: 100%; display: block; }
+
+/* ────────── DEMO RIBBON ────────── */
+.ribbon {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 11.5px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  text-align: center; padding: 9px 16px;
+  border-bottom: 1px solid rgba(0,0,0,.1);
+}
+.ribbon a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-weight: 800; }
+.ribbon .sep { opacity: .5; margin: 0 10px; }
+@media (max-width: 600px) {
+  .ribbon { font-size: 10px; letter-spacing: .08em; padding: 7px 12px; }
+  .ribbon .sep { display: none; }
+  .ribbon .desk-only { display: none; }
+}
+
+/* ────────── NAVIGATION ────────── */
+header.nav {
+  position: sticky; top: 36px; z-index: 150;
+  background: rgba(10,20,34,.85);
+  backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 1px solid var(--ink-line);
+}
+.nav-inner {
+  display: flex; align-items: center; gap: 24px;
+  padding: 18px var(--pad-page);
+  max-width: 1480px; margin: 0 auto;
+}
+.brand-mark {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none; color: var(--cream);
+}
+.brand-glyph {
+  width: 42px; height: 42px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-weight: 900; font-style: italic;
+  font-size: 22px;
+  color: var(--gold);
+  background: rgba(209,166,84,.06);
+  position: relative;
+}
+.brand-glyph::after {
+  content: ''; position: absolute;
+  inset: -4px; border-radius: 50%;
+  border: 1px solid var(--gold-deep);
+  opacity: .4;
+}
+.brand-text { line-height: 1.1; }
+.brand-text strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 18px; font-weight: 500;
+  letter-spacing: .02em;
+  font-feature-settings: 'ss01';
+}
+.brand-text span {
+  font-size: 9.5px; letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 30px;
+  margin-left: 32px; list-style: none;
+}
+.nav-links a {
+  color: var(--cream-dim);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: .04em;
+  font-weight: 500;
+  transition: color .25s;
+  position: relative;
+}
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a::before {
+  content: attr(data-n);
+  font-family: var(--serif); font-style: italic;
+  color: var(--gold);
+  font-size: 9px; margin-right: 5px;
+  vertical-align: super; opacity: .7;
+}
+
+.nav-cta {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 12px;
+}
+.btn-pill {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 11px 22px;
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--ink-line);
+  border-radius: 100px;
+  font-size: 13px; font-weight: 500; letter-spacing: .02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .25s;
+  font-family: var(--sans);
+}
+.btn-pill:hover { border-color: var(--gold); color: var(--gold-light); }
+.btn-pill.solid { background: var(--gold); color: var(--ink); border-color: var(--gold); font-weight: 700; }
+.btn-pill.solid:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--ink); transform: translateY(-1px); }
+
+.cart-pill { position: relative; }
+.cart-num {
+  position: absolute; top: -5px; right: -5px;
+  width: 19px; height: 19px;
+  background: var(--rust);
+  color: var(--cream);
+  font-size: 10.5px; font-weight: 700;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--ink);
+  opacity: 0; transform: scale(.5);
+  transition: opacity .2s, transform .2s;
+}
+.cart-num.on { opacity: 1; transform: scale(1); }
+
+.menu-toggle { display: none; background: none; border: none; color: var(--cream); font-size: 24px; cursor: pointer; padding: 6px; }
+
+@media (max-width: 980px) {
+  .nav-links { display: none; }
+  .menu-toggle { display: block; margin-left: auto; }
+  .nav-cta { margin-left: 0; }
+  .btn-pill .lbl-hide { display: none; }
+}
+
+/* ────────── HERO MASTHEAD ────────── */
+.hero {
+  position: relative;
+  padding: clamp(60px, 8vw, 100px) var(--pad-page) clamp(40px, 6vw, 80px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 80% at 85% 30%, rgba(209,166,84,.10) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 15% 80%, rgba(209,166,84,.06) 0%, transparent 55%);
+  z-index: 2;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(transparent calc(100% - 1px), rgba(209,166,84,.05) 100%),
+    linear-gradient(90deg, transparent calc(100% - 1px), rgba(209,166,84,.05) 100%);
+  background-size: 80px 80px;
+  pointer-events: none;
+  opacity: .5;
+}
+.hero-inner {
+  max-width: 1480px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+}
+.hero-meta {
+  display: flex; gap: 14px; align-items: center;
+  margin-bottom: 28px;
+}
+.hero-meta .chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+.hero-meta .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; animation: pulse 2s infinite; }
+.hero-meta .line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold-deep), transparent); }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(56px, 10vw, 142px);
+  font-weight: 400;
+  line-height: .92;
+  letter-spacing: -.02em;
+  color: var(--cream);
+  margin-bottom: 32px;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+  font-feature-settings: 'ss01';
+}
+.hero h1 .small {
+  display: block;
+  font-size: .42em;
+  font-style: italic;
+  color: var(--cream-mute);
+  letter-spacing: .03em;
+  margin-top: 12px;
+  font-weight: 400;
+}
+
+.hero-lead {
+  max-width: 460px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--cream-dim);
+  margin-bottom: 38px;
+}
+.hero-lead strong { color: var(--cream); font-weight: 600; }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 16px 32px;
+  background: var(--gold);
+  color: var(--ink);
+  border: none; cursor: pointer;
+  font-family: var(--sans);
+  font-size: 14px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+  text-decoration: none;
+  transition: all .25s;
+  position: relative; overflow: hidden;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(209,166,84,.3); }
+.btn-primary svg { transition: transform .25s; }
+.btn-primary:hover svg { transform: translateX(4px); }
+
+.btn-text {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 8px;
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 13px; font-weight: 600;
+  letter-spacing: .04em;
+  border-bottom: 1px solid var(--ink-line);
+  transition: border-color .25s, color .25s;
+}
+.btn-text:hover { border-color: var(--gold); color: var(--gold-light); }
+
+/* Hero visual side */
+.hero-visual {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-width: 540px;
+  justify-self: center;
+}
+.hero-img-wrap {
+  position: relative;
+  width: 100%; height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(209,166,84,.15);
+}
+.hero-img-wrap::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(10,20,34,.6) 100%);
+  pointer-events: none;
+}
+.hero-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(.95) contrast(1.05) saturate(1.05);
+  animation: zoom 16s ease-in-out infinite alternate;
+}
+@keyframes zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+.hero-corner {
+  position: absolute;
+  width: 36px; height: 36px;
+  border: 1px solid var(--gold);
+}
+.hero-corner.tl { top: -10px; left: -10px; border-right: none; border-bottom: none; }
+.hero-corner.tr { top: -10px; right: -10px; border-left: none; border-bottom: none; }
+.hero-corner.bl { bottom: -10px; left: -10px; border-right: none; border-top: none; }
+.hero-corner.br { bottom: -10px; right: -10px; border-left: none; border-top: none; }
+
+.hero-stamp {
+  position: absolute;
+  bottom: -28px; left: -28px;
+  width: 130px; height: 130px;
+  background: var(--ink);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  font-family: var(--serif); font-style: italic;
+  font-size: 13px; color: var(--gold-light);
+  line-height: 1.3;
+  z-index: 3;
+  animation: spin 22s linear infinite;
+}
+.hero-stamp .inner {
+  font-family: var(--serif); font-style: italic;
+  font-size: 32px; font-weight: 500;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.hero-stamp small { display: block; font-size: 9px; letter-spacing: .25em; text-transform: uppercase; color: var(--cream-mute); margin-top: 4px; font-family: var(--sans); }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.hero-stamp:hover { animation-play-state: paused; }
+
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 50px; }
+  .hero-visual { max-width: 400px; margin: 0 auto; }
+  .hero-stamp { bottom: -20px; left: 50%; transform: translateX(-50%); width: 110px; height: 110px; font-size: 11px; }
+  .hero-stamp .inner { font-size: 26px; }
+}
+
+/* ────────── MARQUEE ────────── */
+.marquee {
+  border-top: 1px solid var(--ink-line);
+  border-bottom: 1px solid var(--ink-line);
+  padding: 22px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--ink-soft);
+  position: relative; z-index: 2;
+}
+.marquee-track {
+  display: inline-flex; align-items: center; gap: 50px;
+  animation: marquee 38s linear infinite;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 28px;
+  color: var(--cream);
+  font-weight: 400;
+}
+.marquee-track span:nth-child(odd) { color: var(--cream); }
+.marquee-track span:nth-child(even) { color: var(--gold); font-style: normal; font-family: var(--sans); font-size: 22px; font-weight: 300; letter-spacing: .3em; text-transform: uppercase; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ────────── SECTION BASE ────────── */
+section {
+  position: relative; z-index: 2;
+  padding: var(--pad-section) var(--pad-page);
+}
+.section-wrap { max-width: 1480px; margin: 0 auto; }
+
+.section-eyebrow {
+  display: flex; align-items: center; gap: 16px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: .25em; text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 22px;
+}
+.section-eyebrow .num {
+  font-family: var(--serif);
+  font-style: italic; font-weight: 400;
+  font-size: 26px;
+  color: var(--gold);
+  letter-spacing: 0;
+}
+.section-eyebrow .line { flex: 1; height: 1px; background: var(--ink-line); max-width: 120px; }
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(36px, 6vw, 76px);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--cream);
+  letter-spacing: -.01em;
+  margin-bottom: 22px;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.section-intro {
+  max-width: 580px;
+  font-size: 16px; line-height: 1.7;
+  color: var(--cream-dim);
+  margin-bottom: 56px;
+}
+
+/* ────────── 01 — MANIFESTO ────────── */
+.manifesto {
+  background: var(--ink-soft);
+  border-top: 1px solid var(--ink-line);
+  border-bottom: 1px solid var(--ink-line);
+  padding: clamp(80px, 12vw, 160px) var(--pad-page);
+}
+.manifesto-wrap {
+  max-width: 1180px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.manifesto-label {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--gold);
+}
+.manifesto-label::before {
+  content: '— '; color: var(--gold-deep);
+}
+.manifesto-quote {
+  font-family: var(--serif);
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.25;
+  font-weight: 400;
+  color: var(--cream);
+  letter-spacing: -.005em;
+}
+.manifesto-quote em { font-style: italic; color: var(--gold); }
+.manifesto-sig {
+  margin-top: 32px;
+  font-family: var(--serif); font-style: italic;
+  font-size: 17px;
+  color: var(--cream-mute);
+}
+.manifesto-sig::before { content: '~ '; color: var(--gold); }
+
+@media (max-width: 800px) {
+  .manifesto-wrap { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* ────────── 02 — MENU ────────── */
+.menu-section { padding-bottom: clamp(80px, 10vw, 120px); }
+
+.menu-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 56px;
+}
+.menu-categories {
+  display: flex; flex-wrap: wrap; gap: 2px;
+  background: var(--ink-soft);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  padding: 4px;
+}
+.cat-btn {
+  background: transparent;
+  border: none;
+  color: var(--cream-dim);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 11px 18px;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all .2s;
+}
+.cat-btn:hover { color: var(--gold-light); }
+.cat-btn.active {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .menu-header { grid-template-columns: 1fr; }
+  .menu-categories { overflow-x: auto; flex-wrap: nowrap; }
+  .cat-btn { white-space: nowrap; }
+}
+
+/* Featured pizza */
+.featured {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(28px, 5vw, 60px);
+  align-items: center;
+  background: var(--ink-soft);
+  border: 1px solid var(--ink-line);
+  border-radius: 6px;
+  padding: clamp(24px, 4vw, 48px);
+  margin-bottom: 64px;
+  position: relative; overflow: hidden;
+}
+.featured-img {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.featured-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+.featured:hover .featured-img img { transform: scale(1.05); }
+.featured-tag {
+  position: absolute;
+  top: 20px; left: 20px;
+  background: var(--ink);
+  color: var(--gold);
+  font-family: var(--serif); font-style: italic;
+  font-size: 14px;
+  padding: 8px 16px;
+  border: 1px solid var(--gold);
+  border-radius: 100px;
+  display: flex; align-items: center; gap: 6px;
+}
+.featured-tag::before { content: '★'; }
+.featured-info .eyebrow {
+  font-size: 11px; letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.featured-name {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.5vw, 52px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--cream);
+  margin-bottom: 16px;
+}
+.featured-name em { font-style: italic; color: var(--gold); }
+.featured-desc {
+  font-size: 15px; line-height: 1.75;
+  color: var(--cream-dim);
+  margin-bottom: 28px;
+  max-width: 460px;
+}
+.featured-meta {
+  display: flex; align-items: center; gap: 24px;
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--ink-line);
+}
+.featured-meta .price {
+  font-family: var(--serif); font-style: italic;
+  font-size: 42px; color: var(--gold);
+  line-height: 1;
+}
+.featured-meta .price small { font-size: .5em; color: var(--cream-mute); font-style: normal; }
+.featured-meta .size-chips { display: flex; gap: 6px; }
+.featured-meta .size-chip {
+  border: 1px solid var(--ink-line);
+  background: transparent;
+  color: var(--cream-dim);
+  border-radius: 100px;
+  padding: 6px 12px;
+  font-size: 11px; font-weight: 600; letter-spacing: .08em;
+  cursor: pointer;
+  transition: all .2s;
+}
+.featured-meta .size-chip.on { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
+@media (max-width: 800px) {
+  .featured { grid-template-columns: 1fr; }
+}
+
+/* Menu grid */
+.menu-cat-section { margin-bottom: 72px; }
+.menu-cat-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--ink-line);
+}
+.menu-cat-header h3 {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 400;
+  color: var(--cream);
+}
+.menu-cat-header h3 em { font-style: italic; color: var(--gold); }
+.menu-cat-header .count {
+  font-family: var(--serif); font-style: italic;
+  color: var(--gold);
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.pizza-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--ink-soft);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .35s;
+  position: relative;
+}
+.pizza-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold-deep);
+  box-shadow: 0 20px 50px rgba(0,0,0,.5);
+}
+.card-img {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--ink-card);
+}
+.card-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .6s cubic-bezier(.2,.8,.2,1);
+  filter: brightness(.92);
+}
+.pizza-card:hover .card-img img { transform: scale(1.08); filter: brightness(1.02); }
+.card-img::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(10,20,34,.85) 100%);
+  pointer-events: none;
+}
+.card-tag {
+  position: absolute; top: 12px; left: 12px;
+  font-family: var(--serif); font-style: italic;
+  background: rgba(10,20,34,.85);
+  backdrop-filter: blur(8px);
+  color: var(--gold);
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 100px;
+  border: 1px solid rgba(209,166,84,.4);
+  z-index: 2;
+}
+.card-tag.new { color: #86efac; border-color: rgba(134,239,172,.4); }
+.card-tag.hot { color: #fda4af; border-color: rgba(253,164,175,.4); }
+
+.card-body {
+  padding: 22px;
+  flex: 1;
+  display: flex; flex-direction: column;
+  gap: 12px;
+}
+.card-name {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--cream);
+  line-height: 1.15;
+  letter-spacing: -.005em;
+}
+.card-name em { font-style: italic; color: var(--gold); }
+.card-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--cream-mute);
+  flex: 1;
+}
+.card-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ink-line);
+}
+.card-price {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 26px;
+  color: var(--gold);
+  line-height: 1;
+}
+.card-price small { font-size: .5em; color: var(--cream-mute); font-style: normal; }
+.card-add {
+  background: var(--ink);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .2s;
+}
+.card-add:hover { background: var(--gold); color: var(--ink); transform: rotate(90deg); }
+.card-add.added { background: #4ade80; border-color: #4ade80; color: var(--ink); }
+
+/* ────────── 03 — HISTÓRIA ────────── */
+.story {
+  background: var(--ink-soft);
+  border-top: 1px solid var(--ink-line);
+}
+.story-wrap {
+  max-width: 1480px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(40px, 7vw, 100px);
+  align-items: center;
+}
+.story-img {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 25px 70px rgba(0,0,0,.5);
+}
+.story-img img { width: 100%; height: 100%; object-fit: cover; }
+.story-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 60%, rgba(10,20,34,.4) 100%);
+}
+.story-img-tag {
+  position: absolute;
+  bottom: 24px; left: 24px;
+  font-family: var(--serif); font-style: italic;
+  font-size: 14px;
+  color: var(--gold-light);
+  background: rgba(10,20,34,.7); backdrop-filter: blur(8px);
+  padding: 8px 14px; border-radius: 100px;
+  border: 1px solid rgba(209,166,84,.3);
+}
+
+.story-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--cream-dim);
+  margin-bottom: 20px;
+}
+.story-content p:first-of-type::first-letter {
+  font-family: var(--serif); font-style: italic;
+  font-size: 78px;
+  float: left;
+  line-height: .85;
+  color: var(--gold);
+  margin-right: 10px;
+  margin-top: 6px;
+  font-weight: 400;
+}
+.story-content .pull {
+  font-family: var(--serif); font-style: italic;
+  font-size: 24px;
+  color: var(--cream);
+  line-height: 1.4;
+  border-left: 2px solid var(--gold);
+  padding-left: 22px;
+  margin: 28px 0;
+}
+
+.story-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 40px;
+  padding-top: 36px;
+  border-top: 1px solid var(--ink-line);
+}
+.story-stat .n {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 400;
+  color: var(--gold);
+  line-height: 1;
+  font-feature-settings: 'lnum';
+}
+.story-stat .n em { font-style: italic; }
+.story-stat .l {
+  font-size: 11px; letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--cream-mute);
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .story-wrap { grid-template-columns: 1fr; }
+  .story-img { max-width: 480px; margin: 0 auto; }
+  .story-stats { gap: 16px; }
+}
+
+/* ────────── 04 — RESERVA ────────── */
+.reservation {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--ink-line);
+}
+.reservation::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: url("https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600&q=80");
+  background-size: cover; background-position: center;
+  filter: brightness(.32) saturate(.7);
+  z-index: -1;
+}
+.reservation::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(10,20,34,.85) 0%, rgba(10,20,34,.6) 100%);
+  z-index: -1;
+}
+
+.reserv-wrap {
+  max-width: 880px; margin: 0 auto;
+  text-align: center;
+}
+.reserv-form {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  text-align: left;
+}
+.reserv-form .full { grid-column: 1 / -1; }
+.field label {
+  display: block;
+  font-size: 10.5px; letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  background: rgba(10,20,34,.55);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  padding: 14px 18px;
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 15px;
+  transition: border-color .2s, background .2s;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(10,20,34,.75);
+}
+.field textarea { resize: vertical; min-height: 90px; }
+.field input::placeholder { color: var(--cream-mute); }
+.reserv-submit { margin-top: 8px; }
+
+@media (max-width: 700px) {
+  .reserv-form { grid-template-columns: 1fr; }
+}
+
+/* ────────── 05 — VISITA (MAP) ────────── */
+.visit {
+  background: var(--ink-soft);
+  border-top: 1px solid var(--ink-line);
+  padding: clamp(64px, 9vw, 110px) var(--pad-page) clamp(50px, 6vw, 80px);
+}
+.visit-wrap {
+  max-width: 1480px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: clamp(28px, 5vw, 56px);
+  align-items: stretch;
+}
+.visit-info { padding-right: 12px; }
+.visit-block {
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--ink-line);
+}
+.visit-block:last-child { border-bottom: none; }
+.visit-block h4 {
+  font-family: var(--serif); font-style: italic;
+  font-size: 22px;
+  color: var(--gold);
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+.visit-block p { font-size: 15px; color: var(--cream-dim); line-height: 1.7; }
+.visit-block strong { color: var(--cream); font-weight: 600; }
+.visit-block a { color: var(--cream); text-decoration: none; border-bottom: 1px solid var(--gold-deep); transition: color .2s; }
+.visit-block a:hover { color: var(--gold-light); }
+.visit-row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 14.5px; }
+.visit-row span { color: var(--cream-mute); }
+.visit-row strong { color: var(--cream); font-weight: 500; }
+
+.map-wrap {
+  position: relative;
+  min-height: 460px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--ink-line);
+  background:
+    linear-gradient(135deg, var(--ink) 0%, var(--ink-card) 100%);
+}
+/* Fallback layer (shows if iframe doesn't load) */
+.map-fallback {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 32px 24px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(209,166,84,.18), transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(209,166,84,.10), transparent 55%),
+    var(--ink-card);
+  z-index: 0;
+}
+.map-fallback .pin {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--gold); color: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  margin-bottom: 16px;
+  box-shadow: 0 0 0 8px rgba(209,166,84,.12), 0 0 0 18px rgba(209,166,84,.05);
+}
+.map-fallback strong { font-family: var(--serif); font-size: 22px; color: var(--cream); margin-bottom: 4px; font-weight: 500; }
+.map-fallback span { font-size: 13px; color: var(--cream-mute); margin-bottom: 18px; }
+.map-fallback a {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold); color: var(--ink);
+  padding: 11px 22px;
+  border-radius: 100px;
+  font-size: 13px; font-weight: 700; letter-spacing: .04em;
+  text-decoration: none;
+  transition: all .2s;
+}
+.map-fallback a:hover { background: var(--gold-light); transform: translateY(-1px); }
+.map-wrap iframe {
+  position: relative;
+  width: 100%; height: 100%; min-height: 460px;
+  border: 0;
+  filter: grayscale(.3) brightness(.85) contrast(1.1);
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .visit-wrap { grid-template-columns: 1fr; }
+  .map-wrap { min-height: 360px; aspect-ratio: 4 / 3; }
+  .map-wrap iframe { min-height: 0; }
+}
+@media (max-width: 540px) {
+  .map-wrap { min-height: 320px; aspect-ratio: 5 / 4; }
+  .visit-info { padding-right: 0; }
+}
+
+/* ────────── FOOTER ────────── */
+footer {
+  background: var(--ink);
+  padding: 80px var(--pad-page) 36px;
+  border-top: 1px solid var(--ink-line);
+  position: relative; z-index: 2;
+}
+.foot-wrap { max-width: 1480px; margin: 0 auto; }
+.foot-top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 50px;
+  margin-bottom: 56px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--ink-line);
+}
+.foot-brand .brand-glyph { width: 56px; height: 56px; font-size: 28px; margin-bottom: 18px; }
+.foot-brand h5 {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+.foot-brand h5 em { font-style: italic; color: var(--gold); }
+.foot-brand p {
+  color: var(--cream-mute);
+  font-size: 13.5px;
+  line-height: 1.7;
+  max-width: 320px;
+}
+.foot-col h6 {
+  font-size: 10.5px; letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+.foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.foot-col li { font-size: 13.5px; color: var(--cream-dim); }
+.foot-col a { color: var(--cream-dim); text-decoration: none; transition: color .2s; }
+.foot-col a:hover { color: var(--gold-light); }
+
+.foot-bot {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  flex-wrap: wrap;
+  color: var(--cream-mute);
+  font-size: 12px;
+}
+.foot-credit {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none;
+  color: var(--cream);
+  background: var(--ink-soft);
+  border: 1px solid var(--gold-deep);
+  border-radius: 100px;
+  padding: 7px 14px;
+}
+.foot-credit .gs {
+  width: 22px; height: 22px;
+  border: 1px solid var(--gold); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-style: italic;
+  color: var(--gold); font-size: 11px; font-weight: 700;
+}
+.foot-credit span { font-size: 12px; letter-spacing: .04em; }
+.foot-credit em { color: var(--gold-light); font-style: italic; font-family: var(--serif); font-size: 13px; }
+
+@media (max-width: 900px) {
+  .foot-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+  .foot-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 540px) {
+  .foot-top { grid-template-columns: 1fr; }
+  .foot-bot { flex-direction: column; align-items: flex-start; }
+}
+
+/* ────────── CART DRAWER ────────── */
+.overlay {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(0,0,0,.7);
+  backdrop-filter: blur(6px);
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s;
+}
+.overlay.on { opacity: 1; pointer-events: auto; }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 301;
+  width: min(440px, 100vw);
+  background: var(--ink-soft);
+  border-left: 1px solid var(--gold-deep);
+  display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  box-shadow: -20px 0 60px rgba(0,0,0,.6);
+}
+.drawer.on { transform: translateX(0); }
+.drawer-head {
+  padding: 22px 26px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--ink-line);
+}
+.drawer-head h3 { font-family: var(--serif); font-size: 24px; font-weight: 400; }
+.drawer-head h3 em { color: var(--gold); font-style: italic; }
+.drawer-close {
+  background: transparent;
+  border: 1px solid var(--ink-line);
+  color: var(--cream-dim);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all .2s;
+}
+.drawer-close:hover { border-color: var(--gold); color: var(--gold); }
+.drawer-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 26px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.empty-cart {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  color: var(--cream-mute);
+  padding: 60px 24px;
+  gap: 16px;
+}
+.empty-cart .emo { font-size: 56px; opacity: .4; }
+.empty-cart p { font-family: var(--serif); font-style: italic; font-size: 18px; max-width: 260px; }
+
+.cart-item {
+  display: flex; gap: 12px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  padding: 12px;
+}
+.cart-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 4px; }
+.ci-text { flex: 1; min-width: 0; }
+.ci-name { font-family: var(--serif); font-size: 15px; font-weight: 500; color: var(--cream); }
+.ci-meta { font-size: 11.5px; color: var(--cream-mute); margin-top: 2px; }
+.ci-price { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 15px; margin-top: 4px; }
+.ci-qty { display: flex; align-items: center; gap: 6px; background: var(--ink); border-radius: 4px; padding: 3px 5px; }
+.qbtn { background: transparent; border: none; color: var(--cream-dim); width: 22px; height: 22px; cursor: pointer; font-size: 14px; }
+.qbtn:hover { color: var(--gold); }
+.qn { font-size: 12px; font-weight: 700; min-width: 16px; text-align: center; }
+
+.drawer-foot {
+  border-top: 1px solid var(--ink-line);
+  padding: 22px 26px;
+}
+.totals { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+.totals .ln { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--cream-mute); }
+.totals .ln.total {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--cream);
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ink-line);
+}
+.totals .ln.total span:last-child {
+  font-style: italic;
+  font-size: 24px;
+  color: var(--gold);
+}
+
+.pay-methods {
+  display: flex; gap: 8px; margin-bottom: 14px;
+  font-size: 11px; color: var(--cream-mute);
+  flex-wrap: wrap;
+}
+.pay-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid var(--ink-line);
+  border-radius: 100px;
+  padding: 4px 10px;
+  letter-spacing: .04em;
+}
+.checkout {
+  width: 100%;
+  background: var(--gold);
+  color: var(--ink);
+  border: none; cursor: pointer;
+  padding: 16px;
+  font-size: 13px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase;
+  font-family: var(--sans);
+  transition: all .2s;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.checkout:hover:not(:disabled) { background: var(--gold-light); }
+.checkout:disabled { opacity: .4; cursor: not-allowed; }
+
+/* ────────── DRAWER MULTI-VIEW ────────── */
+.drawer { overflow: hidden; }
+.drawer-view {
+  position: absolute; inset: 0;
+  display: none;
+  flex-direction: column;
+  background: var(--ink-soft);
+}
+.drawer[data-view="cart"]    .view-cart    { display: flex; }
+.drawer[data-view="form"]    .view-form    { display: flex; }
+.drawer[data-view="success"] .view-success { display: flex; }
+
+.back-btn {
+  background: transparent;
+  border: 1px solid var(--ink-line);
+  color: var(--cream-dim);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  transition: all .2s;
+  margin-right: 4px;
+}
+.back-btn:hover { border-color: var(--gold); color: var(--gold); }
+.view-form .drawer-head { gap: 10px; }
+.view-form .drawer-head h3 { flex: 1; }
+
+/* Step indicator */
+.step-indicator {
+  display: flex; align-items: center; gap: 6px;
+  padding: 16px 26px 4px;
+  font-size: 10px; letter-spacing: .1em;
+  color: var(--cream-mute);
+}
+.step {
+  flex: 1;
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--serif); font-style: italic;
+  font-size: 18px; font-weight: 500;
+  color: var(--cream-mute);
+  border-top: 2px solid var(--ink-line);
+  padding-top: 10px;
+  position: relative;
+}
+.step i {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.step.active { color: var(--gold); border-color: var(--gold); }
+.step.done { color: var(--cream); border-color: var(--gold-deep); }
+
+/* Checkout form */
+.checkout-form {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 26px 22px;
+  display: flex; flex-direction: column; gap: 20px;
+}
+.checkout-form fieldset {
+  border: none;
+  padding: 0;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.checkout-form legend {
+  font-family: var(--serif); font-style: italic;
+  font-size: 18px; color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 4px;
+  padding: 0;
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > span {
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cream-mute);
+  font-weight: 600;
+}
+.field input,
+.field textarea,
+.field select {
+  background: var(--ink);
+  border: 1px solid var(--ink-line);
+  color: var(--cream);
+  padding: 13px 14px;
+  font-size: 14px;
+  font-family: var(--sans);
+  border-radius: 4px;
+  width: 100%;
+  transition: border-color .2s, background .2s;
+}
+.field textarea { resize: vertical; min-height: 70px; line-height: 1.5; }
+.field input::placeholder,
+.field textarea::placeholder { color: var(--cream-mute); opacity: .55; }
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: var(--ink-card);
+}
+.row-2 { display: flex; gap: 10px; }
+.row-2 .grow { flex: 1; }
+.row-2 .shrink { flex: 0 0 90px; }
+
+/* Payment grid */
+.pay-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.pay-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.pay-card {
+  border: 1px solid var(--ink-line);
+  background: var(--ink);
+  border-radius: 4px;
+  padding: 12px 10px;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: all .2s;
+  text-align: center;
+}
+.pay-card .ic { font-size: 22px; }
+.pay-card strong { font-size: 13.5px; color: var(--cream); font-weight: 600; }
+.pay-card small { font-size: 10.5px; color: var(--cream-mute); }
+.pay-opt:hover .pay-card { border-color: var(--gold-deep); }
+.pay-opt input:checked + .pay-card {
+  border-color: var(--gold);
+  background: rgba(209,166,84,.08);
+  box-shadow: 0 0 0 1px var(--gold) inset;
+}
+.pay-opt input:checked + .pay-card strong { color: var(--gold-light); }
+
+.form-summary {
+  background: var(--ink);
+  border: 1px solid var(--ink-line);
+  border-radius: 6px;
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 7px;
+}
+.form-summary .ln { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--cream-mute); }
+.form-summary .ln.total {
+  font-family: var(--serif); font-style: italic;
+  color: var(--cream);
+  font-size: 16px;
+  padding-top: 10px;
+  margin-top: 4px;
+  border-top: 1px solid var(--ink-line);
+}
+.form-summary .ln.total span:last-child { color: var(--gold); font-size: 22px; }
+
+.form-foot {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--cream-mute);
+  margin-top: 4px;
+}
+
+/* Spinner */
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+.checkout.loading .lbl { display: none; }
+.checkout.loading .spinner { display: inline-block !important; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Success view */
+.success-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 26px 28px;
+  display: flex; flex-direction: column; gap: 22px;
+}
+.success-card {
+  background: linear-gradient(160deg, rgba(209,166,84,.12), rgba(209,166,84,.02));
+  border: 1px solid var(--gold-deep);
+  border-radius: 8px;
+  padding: 28px 22px;
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.success-check {
+  width: 64px; height: 64px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink);
+  animation: pop .6s cubic-bezier(.2,1.6,.4,1);
+}
+.success-check svg { width: 32px; height: 32px; }
+@keyframes pop {
+  0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+.success-card h4 {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--cream);
+}
+.success-card p {
+  font-size: 14px;
+  color: var(--cream-dim);
+  line-height: 1.6;
+  max-width: 320px;
+}
+.order-id {
+  display: inline-flex; align-items: baseline; gap: 10px;
+  background: var(--ink);
+  border: 1px solid var(--ink-line);
+  padding: 10px 18px;
+  border-radius: 100px;
+  margin-top: 4px;
+}
+.order-id span { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--cream-mute); }
+.order-id strong {
+  font-family: var(--serif); font-style: italic;
+  font-size: 22px;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.success-info h5 {
+  font-family: var(--serif); font-style: italic;
+  font-size: 17px;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.success-info ol {
+  list-style: none;
+  counter-reset: s;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.success-info ol li {
+  counter-increment: s;
+  position: relative;
+  padding-left: 32px;
+  font-size: 13.5px;
+  color: var(--cream-dim);
+  line-height: 1.55;
+}
+.success-info ol li::before {
+  content: counter(s);
+  position: absolute; left: 0; top: -2px;
+  width: 22px; height: 22px;
+  background: var(--ink);
+  border: 1px solid var(--gold-deep);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+  color: var(--gold);
+  font-family: var(--sans);
+}
+
+.success-summary {
+  background: var(--ink);
+  border: 1px solid var(--ink-line);
+  border-radius: 6px;
+  padding: 14px 16px;
+  font-size: 12.5px;
+  color: var(--cream-dim);
+}
+.success-summary .ss-row { display: flex; justify-content: space-between; padding: 4px 0; gap: 12px; }
+.success-summary .ss-row span:first-child { color: var(--cream-mute); flex-shrink: 0; }
+.success-summary .ss-row span:last-child { color: var(--cream); text-align: right; }
+.success-summary hr { border: none; border-top: 1px solid var(--ink-line); margin: 8px 0; }
+
+.success-wpp {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  color: var(--cream-dim);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: .04em;
+  transition: all .2s;
+}
+.success-wpp:hover { color: var(--gold); border-color: var(--gold-deep); }
+
+@media (max-width: 480px) {
+  .step-indicator { padding: 12px 18px 4px; gap: 4px; }
+  .step { font-size: 15px; gap: 6px; }
+  .step i { font-size: 9px; letter-spacing: .08em; }
+  .checkout-form { padding: 4px 18px 18px; gap: 16px; }
+  .success-body { padding: 4px 18px 24px; }
+  .pay-grid { gap: 6px; }
+  .pay-card { padding: 10px 6px; }
+  .row-2 .shrink { flex: 0 0 80px; }
+}
+
+/* ────────── TOASTS ────────── */
+.toasts {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  z-index: 500;
+  display: flex; flex-direction: column-reverse; gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--ink-soft);
+  border: 1px solid var(--gold-deep);
+  border-radius: 100px;
+  padding: 12px 22px;
+  display: flex; align-items: center; gap: 10px;
+  color: var(--cream);
+  font-size: 13.5px;
+  white-space: nowrap;
+  box-shadow: 0 12px 32px rgba(0,0,0,.5);
+  animation: tIn .25s ease, tOut .3s ease 2.4s forwards;
+}
+.toast .check {
+  width: 18px; height: 18px;
+  background: var(--gold); color: var(--ink);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+}
+@keyframes tIn { from { opacity: 0; transform: translateY(12px) scale(.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes tOut { to { opacity: 0; transform: translateY(-6px) scale(.95); } }
+
+/* Mobile nav */
+.mobile-nav {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 310;
+  width: min(340px, 100vw);
+  background: var(--ink-soft);
+  border-left: 1px solid var(--gold-deep);
+  padding: 80px 32px 32px;
+  transform: translateX(100%);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  box-shadow: -20px 0 60px rgba(0,0,0,.6);
+}
+.mobile-nav.on { transform: translateX(0); }
+.mobile-nav a {
+  display: block;
+  font-family: var(--serif);
+  font-size: 26px;
+  color: var(--cream);
+  text-decoration: none;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ink-line);
+}
+.mobile-nav a em { font-style: italic; color: var(--gold); font-size: 14px; margin-right: 8px; vertical-align: super; }
+.mobile-nav a:hover { color: var(--gold); }
+
+/* ────────── FADE-IN ANIMATIONS ────────── */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+.reveal.on { opacity: 1; transform: translateY(0); }
+/* No-JS / mobile fallback: never hide content if scripts fail */
+.no-js .reveal,
+html.reveal-fallback .reveal { opacity: 1 !important; transform: none !important; }
+@media (max-width: 768px) {
+  /* On mobile, disable hide-then-reveal entirely to avoid scroll/observer flakiness */
+  .reveal { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- DEMO RIBBON -->
+<div class="ribbon">
+  <span>Site demonstração</span><span class="sep">·</span><span class="desk-only">Criado por <strong>Gama Solutioned</strong></span><span class="sep desk-only">·</span><a href="https://wa.me/5561991666377?text=Quero%20um%20site%20assim%20para%20minha%20pizzaria">Quer um site assim? Fale conosco →</a>
+</div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#" class="brand-mark">
+      <span class="brand-glyph">G</span>
+      <span class="brand-text">
+        <strong>Gama Solutioned</strong>
+        <span>Pizzaria Gourmet · est. 2019</span>
+      </span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#manifesto" data-n="01">Manifesto</a></li>
+      <li><a href="#menu" data-n="02">Cardápio</a></li>
+      <li><a href="#historia" data-n="03">História</a></li>
+      <li><a href="#reserva" data-n="04">Reserva</a></li>
+      <li><a href="#visite" data-n="05">Visite</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="btn-pill cart-pill" onclick="toggleCart()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        <span class="lbl-hide">Sacola</span>
+        <span class="cart-num" id="cartNum">0</span>
+      </button>
+      <button class="menu-toggle" onclick="toggleMobileNav()">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-meta">
+        <span class="chip"><span class="dot"></span>Aberto agora · entrega em ~35 min</span>
+        <span class="line"></span>
+      </div>
+      <h1>A pizza,<br /><em>reinventada.</em><span class="small">Massa de longa fermentação. Ingredientes frescos. Entrega rápida.</span></h1>
+      <p class="hero-lead">Em <strong>Gama Solutioned</strong>, cada pizza começa muito antes do forno. <strong>23 sabores autorais</strong> com queijos italianos, embutidos selecionados e a melhor farinha do país — direto da nossa cozinha para o seu sofá.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">
+          Ver o Cardápio
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://wa.me/5561991666377" class="btn-text">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4l-2.6-1.3c-.4-.2-.8-.1-1 .2l-.7.8c-.2.2-.5.3-.8.1-1-.5-2.3-1.8-2.8-2.8-.2-.3-.1-.6.1-.8l.8-.7c.3-.2.4-.6.2-1L9.4 6.3c-.2-.4-.7-.5-1-.2L7 7.2c-.5.4-.8 1.1-.7 1.7.4 3.6 5 8.2 8.7 8.7.6.1 1.3-.2 1.7-.7l1.1-1.4c.3-.4.2-.8-.3-1.1z"/></svg>
+          (61) 99166-6377
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <span class="hero-corner tl"></span>
+      <span class="hero-corner tr"></span>
+      <span class="hero-corner bl"></span>
+      <span class="hero-corner br"></span>
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=900&q=85" alt="Pizza margherita artesanal" loading="eager" />
+      </div>
+      <div class="hero-stamp">
+        <div>
+          <span class="inner">23</span>
+          <small>Sabores</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>massa lenta</span>
+    <span>·</span>
+    <span><em>entrega rápida</em></span>
+    <span>·</span>
+    <span>frescor diário</span>
+    <span>·</span>
+    <span><em>sabor que dura</em></span>
+    <span>·</span>
+    <span>massa lenta</span>
+    <span>·</span>
+    <span><em>entrega rápida</em></span>
+    <span>·</span>
+    <span>frescor diário</span>
+    <span>·</span>
+    <span><em>sabor que dura</em></span>
+    <span>·</span>
+  </div>
+</div>
+
+<!-- 01 — MANIFESTO -->
+<section class="manifesto" id="manifesto">
+  <div class="manifesto-wrap reveal">
+    <div class="manifesto-label">01 / Manifesto</div>
+    <div>
+      <p class="manifesto-quote">A gente não fez pizza pra ser mais uma. <em>Fez pra ser inesquecível.</em> Cada disco que sai do nosso forno carrega farinha selecionada, mozzarela de búfala fresca e o tempo que o sabor pede pra acontecer.</p>
+      <p class="manifesto-sig">Equipe Gama Solutioned, Gama — DF</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 — MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-wrap reveal">
+    <div class="section-eyebrow"><span class="num">02</span> Cardápio <span class="line"></span></div>
+    <h2 class="section-title">O <em>cardápio</em> da casa</h2>
+    <p class="section-intro">Da clássica Margherita até a Burrata trufada — 23 sabores autorais, calzones, doces e combinações pensadas pra cada momento. Bora de pizza?</p>
+
+    <!-- Featured -->
+    <div class="featured reveal">
+      <div class="featured-img">
+        <span class="featured-tag">A pizza da casa</span>
+        <img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=900&q=85" alt="Margherita Tradicional" />
+      </div>
+      <div class="featured-info">
+        <div class="eyebrow">Destaque da semana</div>
+        <h3 class="featured-name">Margherita <em>Tradicional</em></h3>
+        <p class="featured-desc">A definição perfeita de pizza italiana. Molho de tomate San Marzano cozido lentamente, mozzarela de búfala fresca, manjericão colhido no dia e um fio de azeite extra-virgem da Toscana finalizando.</p>
+        <div class="featured-meta">
+          <div class="price">R$ 49,90<small> / a partir</small></div>
+          <div class="size-chips">
+            <button class="size-chip on" onclick="featSize(this, 49.90)">P · R$49</button>
+            <button class="size-chip" onclick="featSize(this, 62.90)">M · R$62</button>
+            <button class="size-chip" onclick="featSize(this, 79.90)">G · R$79</button>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="addFeatured()">
+          Adicionar à sacola
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="menu-header">
+      <div></div>
+      <div class="menu-categories">
+        <button class="cat-btn active" onclick="filterCat(this,'all')">Todos</button>
+        <button class="cat-btn" onclick="filterCat(this,'classic')">Clássicas</button>
+        <button class="cat-btn" onclick="filterCat(this,'special')">Especiais</button>
+        <button class="cat-btn" onclick="filterCat(this,'veggie')">Vegetarianas</button>
+        <button class="cat-btn" onclick="filterCat(this,'sweet')">Doces</button>
+        <button class="cat-btn" onclick="filterCat(this,'drink')">Bebidas</button>
+        <button class="cat-btn" onclick="filterCat(this,'combo')">Combos</button>
+      </div>
+    </div>
+
+    <!-- CLÁSSICAS -->
+    <div class="menu-cat-section" data-cat="classic">
+      <div class="menu-cat-header">
+        <h3><em>Clássicas</em> · da casa</h3>
+        <span class="count">— 8 sabores</span>
+      </div>
+      <div class="menu-grid" id="grid-classic"></div>
+    </div>
+
+    <!-- ESPECIAIS -->
+    <div class="menu-cat-section" data-cat="special">
+      <div class="menu-cat-header">
+        <h3><em>Especiais</em> · autorais</h3>
+        <span class="count">— 6 sabores</span>
+      </div>
+      <div class="menu-grid" id="grid-special"></div>
+    </div>
+
+    <!-- VEGETARIANAS -->
+    <div class="menu-cat-section" data-cat="veggie">
+      <div class="menu-cat-header">
+        <h3><em>Vegetarianas</em> · da horta</h3>
+        <span class="count">— 4 sabores</span>
+      </div>
+      <div class="menu-grid" id="grid-veggie"></div>
+    </div>
+
+    <!-- DOCES -->
+    <div class="menu-cat-section" data-cat="sweet">
+      <div class="menu-cat-header">
+        <h3><em>Doces</em> · para fechar</h3>
+        <span class="count">— 5 sabores</span>
+      </div>
+      <div class="menu-grid" id="grid-sweet"></div>
+    </div>
+
+    <!-- BEBIDAS -->
+    <div class="menu-cat-section" data-cat="drink">
+      <div class="menu-cat-header">
+        <h3><em>Bebidas</em> · geladinhas</h3>
+        <span class="count">— 4 opções</span>
+      </div>
+      <div class="menu-grid" id="grid-drink"></div>
+    </div>
+
+    <!-- COMBOS -->
+    <div class="menu-cat-section" data-cat="combo">
+      <div class="menu-cat-header">
+        <h3><em>Combos</em> · pra dividir</h3>
+        <span class="count">— 2 opções</span>
+      </div>
+      <div class="menu-grid" id="grid-combo"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 — HISTÓRIA -->
+<section class="story" id="historia">
+  <div class="story-wrap reveal">
+    <div class="story-img">
+      <img src="https://images.unsplash.com/photo-1593504049359-74330189a345?w=900&q=85" alt="Pizza saindo do forno" />
+      <span class="story-img-tag">Forno aceso desde 2019</span>
+    </div>
+    <div class="story-content">
+      <div class="section-eyebrow"><span class="num">03</span> História <span class="line"></span></div>
+      <h2 class="section-title">Uma <em>pizzaria</em> com pé na estrada</h2>
+      <p>Nasceu em 2019, no Gama, com um propósito ousado: levar a verdadeira pizza artesanal pra cada estado do Brasil. A gente começou pequeno — um forno, uma família, um sonho.</p>
+      <p class="pull">Cinco anos depois, a missão segue a mesma — só que agora com fila na porta e clientes que voltam de outros estados pra repetir o pedido.</p>
+      <p>Tudo aqui é feito com tempo. Da fermentação natural ao molho cozido em fogo baixo, da mozzarela ralada na hora ao azeite que fecha cada disco. Sem atalho, sem industrializado. Só ingrediente bom e mão de quem ama o que faz.</p>
+      <div class="story-stats">
+        <div class="story-stat"><div class="n"><em>5</em></div><div class="l">Anos de história</div></div>
+        <div class="story-stat"><div class="n"><em>23</em></div><div class="l">Sabores autorais</div></div>
+        <div class="story-stat"><div class="n">12<em>k</em></div><div class="l">Pizzas servidas</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 — RESERVA -->
+<section class="reservation" id="reserva">
+  <div class="reserv-wrap reveal">
+    <div class="section-eyebrow" style="justify-content:center"><span class="line" style="max-width:80px"></span><span class="num">04</span> Reserva <span class="line" style="max-width:80px"></span></div>
+    <h2 class="section-title">Garanta a sua <em>mesa</em></h2>
+    <p class="section-intro" style="margin: 0 auto 0;">Pra noites especiais, encontros de família ou aquele jantar que precisa dar certo. Reserve em 30 segundos — confirmamos pelo WhatsApp.</p>
+    <form class="reserv-form" onsubmit="reservar(event)">
+      <div class="field">
+        <label>Nome completo</label>
+        <input type="text" placeholder="Seu nome" required />
+      </div>
+      <div class="field">
+        <label>WhatsApp</label>
+        <input type="tel" placeholder="(61) 9 9999-9999" required />
+      </div>
+      <div class="field">
+        <label>Data</label>
+        <input type="date" required />
+      </div>
+      <div class="field">
+        <label>Horário</label>
+        <select required>
+          <option value="">Selecione</option>
+          <option>18:00</option><option>18:30</option>
+          <option>19:00</option><option>19:30</option>
+          <option>20:00</option><option>20:30</option>
+          <option>21:00</option><option>21:30</option>
+          <option>22:00</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Pessoas</label>
+        <select required>
+          <option value="">Quantas pessoas?</option>
+          <option>2 pessoas</option><option>3 pessoas</option>
+          <option>4 pessoas</option><option>5 pessoas</option>
+          <option>6 pessoas</option><option>7+ pessoas</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Ocasião (opcional)</label>
+        <input type="text" placeholder="Aniversário, jantar romântico..." />
+      </div>
+      <div class="field full">
+        <label>Observações</label>
+        <textarea placeholder="Restrições alimentares, mesa preferida, alguma surpresa..."></textarea>
+      </div>
+      <div class="full reserv-submit">
+        <button type="submit" class="btn-primary" style="width:100%">
+          Reservar pelo WhatsApp
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4l-2.6-1.3c-.4-.2-.8-.1-1 .2l-.7.8c-.2.2-.5.3-.8.1-1-.5-2.3-1.8-2.8-2.8-.2-.3-.1-.6.1-.8l.8-.7c.3-.2.4-.6.2-1L9.4 6.3c-.2-.4-.7-.5-1-.2L7 7.2c-.5.4-.8 1.1-.7 1.7.4 3.6 5 8.2 8.7 8.7.6.1 1.3-.2 1.7-.7l1.1-1.4c.3-.4.2-.8-.3-1.1z"/></svg>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- 05 — VISITE -->
+<section class="visit" id="visite">
+  <div class="visit-wrap reveal">
+    <div class="visit-info">
+      <div class="section-eyebrow"><span class="num">05</span> Visite <span class="line"></span></div>
+      <h2 class="section-title">Onde a <em>magia</em><br />acontece</h2>
+      <div class="visit-block">
+        <h4>Endereço</h4>
+        <p>
+          <strong>Ponte Alta Norte</strong><br />
+          Gama — Distrito Federal<br />
+          <a href="https://maps.google.com/?q=Ponte+Alta+Norte+Gama+DF" target="_blank">Como chegar →</a>
+        </p>
+      </div>
+      <div class="visit-block">
+        <h4>Horário</h4>
+        <div class="visit-row"><span>Terça — Quinta</span><strong>18h às 23h</strong></div>
+        <div class="visit-row"><span>Sexta — Sábado</span><strong>18h às 00h</strong></div>
+        <div class="visit-row"><span>Domingo</span><strong>18h às 23h</strong></div>
+        <div class="visit-row"><span>Segunda</span><strong style="color:var(--cream-mute)">Fechado</strong></div>
+      </div>
+      <div class="visit-block">
+        <h4>Pedidos</h4>
+        <p>
+          <a href="https://wa.me/5561991666377">📱 WhatsApp · (61) 99166-6377</a><br />
+          <span style="color:var(--cream-mute); font-size: 13px">Aceita PIX e cartão na entrega</span>
+        </p>
+      </div>
+    </div>
+    <div class="map-wrap">
+      <div class="map-fallback" aria-hidden="true">
+        <div class="pin">📍</div>
+        <strong>Ponte Alta Norte</strong>
+        <span>Gama — Distrito Federal</span>
+        <a href="https://maps.google.com/?q=Ponte+Alta+Norte+Gama+DF" target="_blank" rel="noopener">
+          Abrir no Google Maps →
+        </a>
+      </div>
+      <iframe
+        src="https://maps.google.com/maps?q=Ponte%20Alta%20Norte%2C%20Gama%2C%20DF&t=&z=14&ie=UTF8&iwloc=&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Mapa: Ponte Alta Norte, Gama-DF"
+        allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand-glyph">G</span>
+        <h5>Gama <em>Solutioned</em></h5>
+        <p>Pizzaria gourmet em Gama-DF. Massa lenta, entrega rápida, ingredientes selecionados. Fundada em 2019 com o sonho de levar a melhor pizza pra todo canto do Brasil.</p>
+      </div>
+      <div class="foot-col">
+        <h6>Navegar</h6>
+        <ul>
+          <li><a href="#manifesto">Manifesto</a></li>
+          <li><a href="#menu">Cardápio</a></li>
+          <li><a href="#historia">História</a></li>
+          <li><a href="#reserva">Reserva</a></li>
+          <li><a href="#visite">Visite</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Contato</h6>
+        <ul>
+          <li><a href="https://wa.me/5561991666377">(61) 99166-6377</a></li>
+          <li>contato@gamasolutioned.com</li>
+          <li>Ponte Alta Norte, Gama — DF</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Pagamento</h6>
+        <ul>
+          <li>PIX (com 5% de desconto)</li>
+          <li>Cartão de crédito na entrega</li>
+          <li>Cartão de débito na entrega</li>
+          <li>Dinheiro</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2025 Gama Solutioned Pizzaria. Todos os direitos reservados.</span>
+      <a class="foot-credit" href="https://wa.me/5561991666377?text=Quero%20um%20site%20assim%20para%20minha%20pizzaria">
+        <span class="gs">G</span>
+        <span>Site criado por <em>Gama Solutioned</em></span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="overlay" id="ovl" onclick="toggleCart()"></div>
+<aside class="drawer" id="drw" data-view="cart">
+
+  <!-- VIEW 1: CART -->
+  <div class="drawer-view view-cart">
+    <div class="drawer-head">
+      <h3>Sua <em>sacola</em></h3>
+      <button class="drawer-close" onclick="toggleCart()" aria-label="Fechar">✕</button>
+    </div>
+    <div class="drawer-items" id="drwItems">
+      <div class="empty-cart">
+        <div class="emo">🍕</div>
+        <p>Sua sacola ainda tá vazia. Bora escolher uma pizza?</p>
+      </div>
+    </div>
+    <div class="drawer-foot">
+      <div class="totals">
+        <div class="ln"><span>Subtotal</span><span id="tSub">R$ 0,00</span></div>
+        <div class="ln"><span>Taxa de entrega</span><span style="color:var(--gold-light)">Grátis</span></div>
+        <div class="ln total"><span>Total</span><span id="tTot">R$ 0,00</span></div>
+      </div>
+      <div class="pay-methods">
+        <span class="pay-chip">💸 PIX (-5%)</span>
+        <span class="pay-chip">💳 Cartão</span>
+        <span class="pay-chip">💵 Dinheiro</span>
+      </div>
+      <button class="checkout" id="checkoutBtn" disabled onclick="goToCheckoutForm()">
+        Continuar pedido
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- VIEW 2: CHECKOUT FORM -->
+  <div class="drawer-view view-form">
+    <div class="drawer-head">
+      <button class="back-btn" onclick="goToCart()" aria-label="Voltar">←</button>
+      <h3>Finalizar <em>pedido</em></h3>
+      <button class="drawer-close" onclick="toggleCart()" aria-label="Fechar">✕</button>
+    </div>
+    <form class="checkout-form" id="checkoutForm" onsubmit="submitOrder(event)">
+      <div class="step-indicator">
+        <span class="step done">1<i>Carrinho</i></span>
+        <span class="step active">2<i>Seus dados</i></span>
+        <span class="step">3<i>Confirmação</i></span>
+      </div>
+
+      <fieldset>
+        <legend>Dados pessoais</legend>
+        <label class="field">
+          <span>Nome completo *</span>
+          <input type="text" name="nome" required placeholder="Como podemos te chamar?" />
+        </label>
+        <label class="field">
+          <span>WhatsApp *</span>
+          <input type="tel" name="telefone" required placeholder="(61) 99999-9999" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Endereço de entrega</legend>
+        <div class="row-2">
+          <label class="field grow">
+            <span>Rua / Avenida *</span>
+            <input type="text" name="rua" required placeholder="Ex: Rua das Pizzas" />
+          </label>
+          <label class="field shrink">
+            <span>Número *</span>
+            <input type="text" name="numero" required placeholder="123" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Bairro *</span>
+          <input type="text" name="bairro" required placeholder="Ex: Ponte Alta Norte" />
+        </label>
+        <label class="field">
+          <span>Complemento / Referência</span>
+          <input type="text" name="complemento" placeholder="Ap 101, casa amarela, etc" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Pagamento</legend>
+        <div class="pay-grid">
+          <label class="pay-opt">
+            <input type="radio" name="pagamento" value="PIX" required />
+            <div class="pay-card">
+              <span class="ic">💸</span>
+              <strong>PIX</strong>
+              <small>5% de desconto</small>
+            </div>
+          </label>
+          <label class="pay-opt">
+            <input type="radio" name="pagamento" value="Cartão crédito" />
+            <div class="pay-card">
+              <span class="ic">💳</span>
+              <strong>Crédito</strong>
+              <small>na entrega</small>
+            </div>
+          </label>
+          <label class="pay-opt">
+            <input type="radio" name="pagamento" value="Cartão débito" />
+            <div class="pay-card">
+              <span class="ic">💳</span>
+              <strong>Débito</strong>
+              <small>na entrega</small>
+            </div>
+          </label>
+          <label class="pay-opt">
+            <input type="radio" name="pagamento" value="Dinheiro" onchange="toggleTroco()" />
+            <div class="pay-card">
+              <span class="ic">💵</span>
+              <strong>Dinheiro</strong>
+              <small>na entrega</small>
+            </div>
+          </label>
+        </div>
+        <label class="field" id="trocoWrap" style="display:none">
+          <span>Precisa de troco? Para quanto?</span>
+          <input type="text" name="troco" placeholder="Ex: R$ 100 (deixe vazio se não precisa)" />
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Observações</legend>
+        <label class="field">
+          <textarea name="obs" rows="3" placeholder="Sem cebola, bem passada, tocar a campainha…"></textarea>
+        </label>
+      </fieldset>
+
+      <div class="form-summary">
+        <div class="ln"><span>Subtotal</span><span id="fSub">R$ 0,00</span></div>
+        <div class="ln" id="fDescLine" style="display:none"><span>Desconto PIX (5%)</span><span id="fDesc" style="color:var(--gold-light)">— R$ 0,00</span></div>
+        <div class="ln"><span>Entrega</span><span style="color:var(--gold-light)">Grátis</span></div>
+        <div class="ln total"><span>Total</span><span id="fTot">R$ 0,00</span></div>
+      </div>
+
+      <button type="submit" class="checkout" id="submitBtn">
+        <span class="lbl">Confirmar pedido</span>
+        <span class="spinner" hidden></span>
+      </button>
+      <p class="form-foot">🔒 Seus dados são usados apenas para entregar seu pedido.</p>
+    </form>
+  </div>
+
+  <!-- VIEW 3: SUCCESS -->
+  <div class="drawer-view view-success">
+    <div class="drawer-head">
+      <h3>Pedido <em>confirmado</em></h3>
+      <button class="drawer-close" onclick="toggleCart()" aria-label="Fechar">✕</button>
+    </div>
+    <div class="success-body">
+      <div class="step-indicator">
+        <span class="step done">1<i>Carrinho</i></span>
+        <span class="step done">2<i>Seus dados</i></span>
+        <span class="step active done">3<i>Confirmação</i></span>
+      </div>
+
+      <div class="success-card">
+        <div class="success-check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h4>Tá na linha do forno! 🔥</h4>
+        <p>Seu pedido foi recebido e já tá sendo preparado. Em instantes você recebe a confirmação no WhatsApp.</p>
+        <div class="order-id">
+          <span>Pedido</span>
+          <strong id="orderNum">#0000</strong>
+        </div>
+      </div>
+
+      <div class="success-info">
+        <h5>O que acontece agora?</h5>
+        <ol>
+          <li>Confirmamos seu pedido pelo WhatsApp em até 5 min</li>
+          <li>Preparamos sua pizza fresquinha (≈ 25 min)</li>
+          <li>Saímos pra entrega — você acompanha pelo WhatsApp</li>
+        </ol>
+      </div>
+
+      <div class="success-summary" id="successSummary"></div>
+
+      <button class="checkout" onclick="newOrder()">Fazer novo pedido</button>
+      <a href="https://wa.me/5561991666377" target="_blank" class="success-wpp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4l-2.6-1.3c-.4-.2-.8-.1-1 .2l-.7.8c-.2.2-.5.3-.8.1-1-.5-2.3-1.8-2.8-2.8-.2-.3-.1-.6.1-.8l.8-.7c.3-.2.4-.6.2-1L9.4 6.3c-.2-.4-.7-.5-1-.2L7 7.2c-.5.4-.8 1.1-.7 1.7.4 3.6 5 8.2 8.7 8.7.6.1 1.3-.2 1.7-.7l1.1-1.4c.3-.4.2-.8-.3-1.1z"/></svg>
+        Falar com a pizzaria
+      </a>
+    </div>
+  </div>
+
+</aside>
+
+<!-- MOBILE NAV -->
+<div class="overlay" id="ovlNav" onclick="toggleMobileNav()"></div>
+<nav class="mobile-nav" id="mNav">
+  <a href="#manifesto" onclick="toggleMobileNav()"><em>01</em> Manifesto</a>
+  <a href="#menu" onclick="toggleMobileNav()"><em>02</em> Cardápio</a>
+  <a href="#historia" onclick="toggleMobileNav()"><em>03</em> História</a>
+  <a href="#reserva" onclick="toggleMobileNav()"><em>04</em> Reserva</a>
+  <a href="#visite" onclick="toggleMobileNav()"><em>05</em> Visite</a>
+</nav>
+
+<!-- TOASTS -->
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* ─────────── PIZZA DATABASE ─────────── */
+const PIZZAS = {
+  classic: [
+    { id:'c1', n:'Margherita Tradicional',   d:'Molho San Marzano, mussarela de búfala, manjericão fresco e azeite extra-virgem.', p:49.90, img:'1604068549290-dea0e4a305ca', tag:'hot', tagText:'★ Mais pedida' },
+    { id:'c2', n:'Mussarela Premium',        d:'Mussarela italiana fatiada, molho artesanal de tomate e orégano siciliano.', p:45.90, img:'1513104890138-7c749659a591' },
+    { id:'c3', n:'Calabresa Artesanal',      d:'Calabresa defumada, cebola roxa em fatias finas e azeitona preta chilena.', p:48.90, img:'1571407970349-bc81e7e96d47' },
+    { id:'c4', n:'Portuguesa Especial',      d:'Presunto, ovos, ervilha fresca, palmito, cebola e azeitona verde.', p:54.90, img:'1593504049359-74330189a345' },
+    { id:'c5', n:'Pepperoni Italiano',       d:'Pepperoni importado, mussarela derretida e pimenta calabresa.', p:56.90, img:'1565299624946-b28f40a0ae38', tag:'hot', tagText:'🔥 Best-seller' },
+    { id:'c6', n:'4 Queijos Premium',        d:'Mussarela, provolone, gorgonzola DOP e parmesão envelhecido 24 meses.', p:58.90, img:'1574071318508-1cdbab80d002' },
+    { id:'c7', n:'Frango com Catupiry',      d:'Frango desfiado temperado, catupiry original e milho doce.', p:52.90, img:'1601924638867-3a3c14b8f0bc' },
+    { id:'c8', n:'Toscana Defumada',         d:'Linguiça toscana, cebola caramelizada e pimentão amarelo grelhado.', p:54.90, img:'1542587222-f9172e07d2cd' },
+  ],
+  special: [
+    { id:'s1', n:'Parma & Rúcula',           d:'Presunto Parma 18 meses, rúcula selvagem e lascas de parmesão.', p:72.90, img:'1595708684082-a173bb3a06c5', tag:'new', tagText:'✨ Novidade' },
+    { id:'s2', n:'Burrata Trufada',          d:'Burrata fresca italiana, óleo de trufas, tomate confit e manjericão.', p:78.90, img:'1548369937-47519962c11a', tag:'hot', tagText:'★ Premium' },
+    { id:'s3', n:'Brie com Damasco',         d:'Queijo brie francês, damasco confitado e fio de mel artesanal.', p:68.90, img:'1565299507177-b0ac66763828' },
+    { id:'s4', n:'Salmão Defumado',          d:'Salmão norueguês, cream cheese, alcaparras e dill fresco.', p:84.90, img:'1574071318508-1cdbab80d002' },
+    { id:'s5', n:'Camarão Provençal',        d:'Camarões salteados ao alho e óleo, mussarela e ervas finas.', p:79.90, img:'1571066811602-716837d681de' },
+    { id:'s6', n:'Filé ao Cogumelo',         d:'Filé mignon em iscas, mix de cogumelos e molho madeira reduzido.', p:82.90, img:'1604917877934-07d8d248d396' },
+  ],
+  veggie: [
+    { id:'v1', n:'Margherita Trufada',       d:'Mussarela de búfala, tomate cereja confitado e azeite trufado.', p:58.90, img:'1604068549290-dea0e4a305ca', tag:'new', tagText:'✨ Nova' },
+    { id:'v2', n:'Cogumelos Selvagens',      d:'Mix de cogumelos paris, shitake e shimeji, mussarela e tomilho.', p:62.90, img:'1542587222-f9172e07d2cd' },
+    { id:'v3', n:'Caprese',                  d:'Mussarela de búfala, tomate em rodelas, manjericão e pesto.', p:54.90, img:'1513104890138-7c749659a591' },
+    { id:'v4', n:'Berinjela Mediterrânea',   d:'Berinjela grelhada, tomate seco, gorgonzola e azeite de ervas.', p:52.90, img:'1593560708920-61dd98c46a4e' },
+  ],
+  sweet: [
+    { id:'d1', n:'Brigadeiro Gourmet',       d:'Chocolate ao leite belga derretido, granulado nobre e cereja em calda.', p:42.90, img:'1565958011703-44f9829ba187' },
+    { id:'d2', n:'Romeu e Julieta',          d:'Queijo branco artesanal e goiabada cascão derretida.', p:44.90, img:'1565299507177-b0ac66763828' },
+    { id:'d3', n:'Banana com Canela',        d:'Banana caramelizada, canela em pó, açúcar mascavo e leite condensado.', p:39.90, img:'1571066811602-716837d681de' },
+    { id:'d4', n:'Prestígio',                d:'Chocolate meio amargo, coco fresco ralado e leite condensado.', p:45.90, img:'1606755456206-b25206cde27e' },
+    { id:'d5', n:'Nutella com Morango',      d:'Nutella generosa, morangos frescos fatiados e raspas de chocolate.', p:48.90, img:'1565958011703-44f9829ba187', tag:'hot', tagText:'🔥 Favorita' },
+  ],
+  drink: [
+    { id:'b1', n:'Coca-Cola 2L',             d:'Garrafa 2 litros — bem gelada, do jeito que tem que ser.', p:14.90, img:'1554866585-cd94860890b7' },
+    { id:'b2', n:'Suco Natural 500ml',       d:'Laranja, limão, abacaxi com hortelã ou maracujá — escolha o sabor.', p:15.90, img:'1600271886742-f049cd451bba' },
+    { id:'b3', n:'Água Mineral 500ml',       d:'Com gás ou sem gás, sempre gelada.', p:5.90, img:'1548839140-29a749e1cf4d' },
+    { id:'b4', n:'Vinho Tinto · Taça',       d:'Malbec argentino selecionado, harmonização perfeita pra noite.', p:22.90, img:'1510812431401-41d2bd2722f3' },
+  ],
+  combo: [
+    { id:'cb1', n:'Combo Família',           d:'1 Pizza Grande à escolha + Refrigerante 2L + 1 Sobremesa.', p:129.90, img:'1593504049359-74330189a345', tag:'hot', tagText:'💰 Economize 18%' },
+    { id:'cb2', n:'Combo Casal',             d:'1 Pizza Média à escolha + 2 Bebidas + 1 Doce pra dividir.', p:89.90, img:'1565299624946-b28f40a0ae38', tag:'hot', tagText:'💰 Economize 15%' },
+  ],
+};
+
+const CAT_LABELS = { classic:'Clássicas', special:'Especiais', veggie:'Vegetarianas', sweet:'Doces', drink:'Bebidas', combo:'Combos' };
+
+/* Render menu */
+function renderMenu() {
+  Object.keys(PIZZAS).forEach(cat => {
+    const grid = document.getElementById('grid-' + cat);
+    if (!grid) return;
+    grid.innerHTML = PIZZAS[cat].map(p => `
+      <article class="pizza-card" data-id="${p.id}" data-cat="${cat}">
+        <div class="card-img">
+          ${p.tag ? `<span class="card-tag ${p.tag}">${p.tagText}</span>` : ''}
+          <img src="https://images.unsplash.com/photo-${p.img}?w=600&q=80" alt="${p.n}" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <div class="card-name">${p.n}</div>
+          <div class="card-desc">${p.d}</div>
+          <div class="card-foot">
+            <div class="card-price">R$ ${p.p.toFixed(2).replace('.', ',')}</div>
+            <button class="card-add" onclick="event.stopPropagation(); add('${cat}','${p.id}', this)" aria-label="Adicionar">+</button>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  });
+}
+renderMenu();
+
+/* ─────────── CART ─────────── */
+let cart = [];
+
+function add(cat, id, btn) {
+  const p = PIZZAS[cat].find(x => x.id === id);
+  if (!p) return;
+  const existing = cart.find(c => c.id === id);
+  if (existing) existing.qty++;
+  else cart.push({ id, cat, name: p.n, price: p.p, img: p.img, qty: 1 });
+
+  if (btn) {
+    btn.classList.add('added');
+    btn.textContent = '✓';
+    setTimeout(() => { btn.classList.remove('added'); btn.textContent = '+'; }, 800);
+  }
+  toast('Adicionado: ' + p.n);
+  renderCart();
+}
+
+function changeQty(id, delta) {
+  const i = cart.findIndex(c => c.id === id);
+  if (i === -1) return;
+  cart[i].qty += delta;
+  if (cart[i].qty <= 0) cart.splice(i, 1);
+  renderCart();
+}
+
+function renderCart() {
+  const container = document.getElementById('drwItems');
+  const num = document.getElementById('cartNum');
+  const sub = document.getElementById('tSub');
+  const tot = document.getElementById('tTot');
+  const ck = document.getElementById('checkoutBtn');
+
+  const totalQty = cart.reduce((s,i) => s + i.qty, 0);
+  const totalVal = cart.reduce((s,i) => s + i.qty * i.price, 0);
+
+  num.textContent = totalQty;
+  num.classList.toggle('on', totalQty > 0);
+  ck.disabled = totalQty === 0;
+
+  const fmt = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+  sub.textContent = fmt(totalVal);
+  tot.textContent = fmt(totalVal);
+
+  if (cart.length === 0) {
+    container.innerHTML = '<div class="empty-cart"><div class="emo">🍕</div><p>Sua sacola ainda tá vazia. Bora escolher uma pizza?</p></div>';
+    return;
+  }
+  container.innerHTML = cart.map(c => `
+    <div class="cart-item">
+      <img src="https://images.unsplash.com/photo-${c.img}?w=200&q=70" alt="" />
+      <div class="ci-text">
+        <div class="ci-name">${c.name}</div>
+        <div class="ci-meta">${CAT_LABELS[c.cat]||''}</div>
+        <div class="ci-price">${fmt(c.qty * c.price)}</div>
+      </div>
+      <div class="ci-qty">
+        <button class="qbtn" onclick="changeQty('${c.id}',-1)">−</button>
+        <span class="qn">${c.qty}</span>
+        <button class="qbtn" onclick="changeQty('${c.id}',1)">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleCart() {
+  const drw = document.getElementById('drw');
+  const willOpen = !drw.classList.contains('on');
+  document.getElementById('ovl').classList.toggle('on');
+  drw.classList.toggle('on');
+  document.body.style.overflow = drw.classList.contains('on') ? 'hidden' : '';
+  // If opening with empty cart, reset to cart view
+  if (willOpen && drw.dataset.view !== 'success' && cart.length === 0) {
+    drw.dataset.view = 'cart';
+  }
+}
+
+function toggleMobileNav() {
+  document.getElementById('ovlNav').classList.toggle('on');
+  document.getElementById('mNav').classList.toggle('on');
+}
+
+/* ─────────── CHECKOUT FLOW (multi-step + Google Sheets) ─────────── */
+
+// ⚙️ CONFIG — Cole aqui a URL do seu Apps Script Web App (ver instruções no fim do arquivo).
+//    Se ficar vazio, o site roda em "modo demo" e salva os pedidos no navegador (localStorage).
+const GOOGLE_SHEETS_WEBHOOK_URL = ""; // ← cole aqui sua URL do Apps Script
+
+function setDrawerView(view) {
+  document.getElementById('drw').dataset.view = view;
+}
+
+function goToCheckoutForm() {
+  if (!cart.length) return;
+  updateFormSummary();
+  setDrawerView('form');
+  // Scroll form to top
+  const form = document.getElementById('checkoutForm');
+  if (form) form.scrollTop = 0;
+}
+
+function goToCart() {
+  setDrawerView('cart');
+}
+
+function updateFormSummary() {
+  const sub = cart.reduce((s,i) => s + i.qty * i.price, 0);
+  const fmt = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+  const paySel = document.querySelector('input[name="pagamento"]:checked');
+  const isPix = paySel && paySel.value === 'PIX';
+  const desc = isPix ? sub * 0.05 : 0;
+  const tot = sub - desc;
+  document.getElementById('fSub').textContent = fmt(sub);
+  document.getElementById('fTot').textContent = fmt(tot);
+  document.getElementById('fDescLine').style.display = isPix ? 'flex' : 'none';
+  document.getElementById('fDesc').textContent = '— ' + fmt(desc);
+}
+
+function toggleTroco() {
+  const din = document.querySelector('input[name="pagamento"]:checked');
+  document.getElementById('trocoWrap').style.display = (din && din.value === 'Dinheiro') ? 'flex' : 'none';
+  updateFormSummary();
+}
+
+// Update summary whenever payment changes
+document.addEventListener('change', e => {
+  if (e.target && e.target.name === 'pagamento') updateFormSummary();
+});
+
+async function submitOrder(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = document.getElementById('submitBtn');
+  btn.classList.add('loading'); btn.disabled = true;
+
+  const data = Object.fromEntries(new FormData(form).entries());
+  const subtotal = cart.reduce((s,i) => s + i.qty * i.price, 0);
+  const isPix = data.pagamento === 'PIX';
+  const desconto = isPix ? subtotal * 0.05 : 0;
+  const total = subtotal - desconto;
+
+  const orderId = 'GS' + Date.now().toString().slice(-6);
+  const fmt = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+
+  const payload = {
+    pedido_id: orderId,
+    data_hora: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
+    nome: data.nome,
+    telefone: data.telefone,
+    endereco: `${data.rua}, ${data.numero}${data.complemento ? ' — ' + data.complemento : ''} · ${data.bairro}`,
+    rua: data.rua,
+    numero: data.numero,
+    bairro: data.bairro,
+    complemento: data.complemento || '',
+    itens: cart.map(c => `${c.qty}× ${c.name} (${fmt(c.qty * c.price)})`).join(' | '),
+    qtd_itens: cart.reduce((s,i) => s + i.qty, 0),
+    subtotal: fmt(subtotal),
+    desconto: fmt(desconto),
+    total: fmt(total),
+    pagamento: data.pagamento,
+    troco: data.troco || '',
+    observacoes: data.obs || '',
+    status: 'Novo pedido'
+  };
+
+  let saved = false;
+
+  // 1. Try Google Sheets webhook
+  if (GOOGLE_SHEETS_WEBHOOK_URL) {
+    try {
+      // mode: no-cors so the Apps Script accepts without CORS preflight
+      await fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      saved = true;
+    } catch (err) {
+      console.warn('Falha ao enviar para Google Sheets:', err);
+    }
+  }
+
+  // 2. Always save to localStorage (backup / demo mode)
+  try {
+    const all = JSON.parse(localStorage.getItem('gs_pedidos') || '[]');
+    all.push(payload);
+    localStorage.setItem('gs_pedidos', JSON.stringify(all));
+  } catch (err) { /* ignore */ }
+
+  // Render success view
+  renderSuccess(orderId, payload, saved);
+  btn.classList.remove('loading'); btn.disabled = false;
+  setDrawerView('success');
+  const sb = document.querySelector('.view-success .success-body');
+  if (sb) sb.scrollTop = 0;
+}
+
+function renderSuccess(orderId, p, savedToSheets) {
+  document.getElementById('orderNum').textContent = '#' + orderId;
+  const container = document.getElementById('successSummary');
+  let itensHtml = cart.map(c => `<div class="ss-row"><span>${c.qty}× ${c.name}</span><span>R$ ${(c.qty*c.price).toFixed(2).replace('.',',')}</span></div>`).join('');
+  container.innerHTML = `
+    ${itensHtml}
+    <hr/>
+    <div class="ss-row"><span>Subtotal</span><span>${p.subtotal}</span></div>
+    ${p.desconto !== 'R$ 0,00' ? `<div class="ss-row"><span>Desconto PIX</span><span>${p.desconto}</span></div>` : ''}
+    <div class="ss-row" style="font-weight:700;color:var(--gold)"><span>Total</span><span>${p.total}</span></div>
+    <hr/>
+    <div class="ss-row"><span>Pagamento</span><span>${p.pagamento}${p.troco ? ' (troco para ' + p.troco + ')' : ''}</span></div>
+    <div class="ss-row"><span>Entrega</span><span>${p.endereco}</span></div>
+    ${!savedToSheets && !GOOGLE_SHEETS_WEBHOOK_URL ? '<hr/><div class="ss-row" style="color:var(--gold-light)"><span>⚙️ Modo demo</span><span>Configure Google Sheets para receber pedidos reais</span></div>' : ''}
+  `;
+}
+
+function newOrder() {
+  cart = [];
+  renderCart();
+  document.getElementById('checkoutForm').reset();
+  document.getElementById('trocoWrap').style.display = 'none';
+  setDrawerView('cart');
+}
+
+/* ─────────── FEATURED ─────────── */
+let featPrice = 49.90;
+function featSize(el, p) {
+  el.parentElement.querySelectorAll('.size-chip').forEach(s => s.classList.remove('on'));
+  el.classList.add('on');
+  featPrice = p;
+}
+function addFeatured() {
+  cart.push({ id: 'feat-' + Date.now(), cat:'classic', name:'Margherita Tradicional', price: featPrice, img:'1604068549290-dea0e4a305ca', qty: 1 });
+  toast('Adicionado: Margherita Tradicional');
+  renderCart();
+  toggleCart();
+}
+
+/* ─────────── FILTER ─────────── */
+function filterCat(btn, cat) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.menu-cat-section').forEach(s => {
+    s.style.display = (cat === 'all' || s.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+/* ─────────── TOAST ─────────── */
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<span class="check">✓</span> ${msg}`;
+  document.getElementById('toasts').appendChild(t);
+  setTimeout(() => t.remove(), 2900);
+}
+
+/* ─────────── RESERVATION ─────────── */
+function reservar(e) {
+  e.preventDefault();
+  const f = e.target;
+  const [nome, fone, data, hora, pessoas, ocasiao, obs] = [...f.querySelectorAll('input,select,textarea')].map(i => i.value);
+  const msg = encodeURIComponent(
+`*Reserva — Gama Solutioned Pizzaria*
+
+Nome: ${nome}
+WhatsApp: ${fone}
+Data: ${data}
+Horário: ${hora}
+Pessoas: ${pessoas}
+${ocasiao ? 'Ocasião: ' + ocasiao + '\n' : ''}${obs ? 'Observações: ' + obs : ''}
+
+Pode confirmar minha reserva?`
+  );
+  window.open(`https://wa.me/5561991666377?text=${msg}`, '_blank');
+}
+
+/* ─────────── REVEAL ON SCROLL (with bulletproof fallback) ─────────── */
+(function() {
+  const reveals = document.querySelectorAll('.reveal');
+
+  function revealAll() {
+    reveals.forEach(el => el.classList.add('on'));
+  }
+
+  // Hard failsafe: if anything goes wrong, show everything after 1.2s
+  const failsafe = setTimeout(revealAll, 1200);
+
+  try {
+    if (!('IntersectionObserver' in window)) {
+      revealAll();
+      return;
+    }
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('on');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.01, rootMargin: '0px 0px 0px 0px' });
+    reveals.forEach(el => io.observe(el));
+
+    // Immediately reveal any element already in view on load (fix for mobile race)
+    requestAnimationFrame(() => {
+      const vh = window.innerHeight;
+      reveals.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) el.classList.add('on');
+      });
+    });
+  } catch (err) {
+    clearTimeout(failsafe);
+    revealAll();
+  }
+})();
+</script>
+
+<!--
+═══════════════════════════════════════════════════════════════════
+  COMO CONECTAR OS PEDIDOS A UMA PLANILHA NO GOOGLE SHEETS
+═══════════════════════════════════════════════════════════════════
+
+  PASSO 1 — Crie uma planilha nova no Google Sheets
+  • Acesse: https://sheets.new
+  • Renomeie pra "Pedidos Gama Solutioned" (ou o nome que quiser)
+  • Na primeira linha (cabeçalho), cole estas colunas (Ctrl+V em A1):
+
+    Data/Hora | Pedido ID | Nome | Telefone | Endereço | Itens |
+    Qtd | Subtotal | Desconto | Total | Pagamento | Troco |
+    Observações | Status
+
+  PASSO 2 — Crie o Apps Script
+  • Na planilha aberta, clique em: Extensões → Apps Script
+  • Apague tudo e cole o código abaixo:
+
+  ─────────────────────────────────────────────────
+  function doPost(e) {
+    try {
+      var data = JSON.parse(e.postData.contents);
+      var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+      sheet.appendRow([
+        data.data_hora,
+        data.pedido_id,
+        data.nome,
+        data.telefone,
+        data.endereco,
+        data.itens,
+        data.qtd_itens,
+        data.subtotal,
+        data.desconto,
+        data.total,
+        data.pagamento,
+        data.troco,
+        data.observacoes,
+        data.status
+      ]);
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: true, id: data.pedido_id }))
+        .setMimeType(ContentService.MimeType.JSON);
+    } catch (err) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: false, error: err.toString() }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+  ─────────────────────────────────────────────────
+
+  PASSO 3 — Publique como Web App
+  • Clique em "Implantar" (Deploy) → "Nova implantação"
+  • Tipo: "Aplicativo da Web" (Web app)
+  • Executar como: "Eu (seu email)"
+  • Quem tem acesso: "Qualquer pessoa"
+  • Clique "Implantar" e autorize
+  • Copie a URL gerada (termina em /exec)
+
+  PASSO 4 — Cole a URL no site
+  • Abra este arquivo HTML
+  • Localize a linha: const GOOGLE_SHEETS_WEBHOOK_URL = "";
+  • Cole sua URL entre as aspas
+  • Salve. Pronto! Cada pedido cai na planilha em tempo real.
+
+  NOTAS:
+  • Enquanto o webhook estiver vazio, o site funciona em "modo demo"
+    e salva os pedidos no localStorage do navegador.
+  • Pra ver os pedidos do modo demo, abra o console (F12) e rode:
+    JSON.parse(localStorage.getItem('gs_pedidos'))
+  • Sempre que você atualizar o código do Apps Script, crie uma
+    NOVA implantação (a URL muda).
+═══════════════════════════════════════════════════════════════════
+-->
+</body>
+</html>
